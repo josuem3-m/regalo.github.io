@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un Regalo Especial Para Ti ❤️</title>
+  <!-- Fuentes románticas y elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --burgundy: #7b1e33;
+      --burgundy-dark: #4a0e1c;
+      --rose: #e5989b;
+      --blush: #ffb4a2;
+      --gold: #d4af37;
+      --cream: #fff9f5;
+      --text-dark: #2e1a20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #fff0f3 0%, #f9dcc4 50%, #e8b4b8 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Corazones flotantes de fondo */
+    #hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -10vh;
+      font-size: 20px;
+      opacity: 0;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-115vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Contenedor de páginas/vistas */
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      animation: fadeInPage 0.9s ease forwards;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fadeInPage {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==================== PÁGINA 1 ==================== */
+    .intro-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 42px 26px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(123, 30, 51, 0.16);
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      color: var(--burgundy);
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .intro-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #4a2c34;
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+
+    .heart-btn-wrapper {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px auto 6px;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2px solid rgba(225, 29, 72, 0.45);
+      animation: pulseRing 1.8s infinite ease-out;
+    }
+
+    .pulse-ring.delay {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+
+    .heart-trigger {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(145deg, #e11d48, #9f1239);
+      color: white;
+      font-size: 3.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.45), inset 0 3px 8px rgba(255,255,255,0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: heartBeat 1.5s infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    .heart-trigger:hover {
+      transform: scale(1.12);
+      box-shadow: 0 16px 38px rgba(225, 29, 72, 0.65);
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+      70% { transform: scale(1); }
+    }
+
+    .tap-label {
+      font-size: 0.92rem;
+      color: var(--burgundy);
+      font-weight: 500;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==================== PÁGINA 2 ==================== */
+    .main-container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .music-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(123, 30, 51, 0.86);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+      transition: transform 0.2s;
+    }
+
+    .music-bar:hover {
+      transform: scale(1.04);
+    }
+
+    .music-disc {
+      display: inline-block;
+      animation: spin 4s linear infinite;
+    }
+
+    .music-bar.paused .music-disc {
+      animation-play-state: paused;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .love-letter-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 28px;
+      padding: 36px 28px;
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(123, 30, 51, 0.14);
+      position: relative;
+    }
+
+    .love-letter-card::before {
+      content: "❦";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--burgundy);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .letter-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      color: var(--burgundy);
+      margin-bottom: 14px;
+    }
+
+    .love-message {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.04rem, 2.4vw, 1.22rem);
+      line-height: 1.85;
+      color: #351e25;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    /* ==================== COLLAR / CARRUSEL DINÁMICO ==================== */
+    .necklace-section {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,244,245,0.85));
+      border-radius: 28px;
+      padding: 28px 16px 34px;
+      box-shadow: 0 16px 40px rgba(123, 30, 51, 0.12);
+      border: 1px solid rgba(255,255,255,0.9);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    .section-hint {
+      font-size: 0.88rem;
+      color: #7a5c64;
+      margin-bottom: 18px;
+    }
+
+    /* Escenario del collar dinámico */
+    .necklace-stage {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Collar de miniaturas en arco/órbita */
+    .necklace-orbits {
+      position: relative;
+      width: 100%;
+      height: 120px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .necklace-bead {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ffd700, #fff, #d4af37);
+      box-shadow: 0 6px 14px rgba(123, 30, 51, 0.25);
+      cursor: pointer;
+      transition: all 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+      overflow: hidden;
+      border: 2px solid #fff;
+    }
+
+    .necklace-bead img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .necklace-bead.active,
+    .necklace-bead:hover {
+      transform: scale(1.32) translateY(-6px) !important;
+      box-shadow: 0 0 0 3px var(--burgundy), 0 10px 22px rgba(123, 30, 51, 0.45);
+      z-index: 10;
+    }
+
+    /* Marco principal de foto */
+    .featured-frame {
+      position: relative;
+      width: min(88vw, 420px);
+      height: min(105vw, 480px);
+      border-radius: 24px;
+      padding: 10px;
+      background: linear-gradient(135deg, #d4af37, #fff5e1, #7b1e33, #d4af37);
+      box-shadow: 0 20px 45px rgba(74, 14, 28, 0.32);
+      margin: 6px auto 16px;
+      overflow: hidden;
+    }
+
+    .featured-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #2a0d15;
+    }
+
+    .featured-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease, transform 0.8s ease;
+    }
+
+    .featured-inner img.zoom {
+      transform: scale(1.05);
+    }
+
+    .featured-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 16px 12px;
+      background: linear-gradient(to top, rgba(35, 8, 15, 0.88), transparent);
+      color: #fff;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .photo-counter {
+      background: rgba(212, 175, 55, 0.9);
+      color: #2e1a20;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .ctrl-btn {
+      background: var(--burgundy);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 16px rgba(123, 30, 51, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.1);
+      background: var(--burgundy-dark);
+    }
+
+    .dots-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(123, 30, 51, 0.25);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--burgundy);
+    }
+
+    /* ==================== BOTONES PRINCIPALES ==================== */
+    .surprise-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #8e1f38, #5c0f22);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 1.04rem;
+      padding: 16px 34px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 215, 0, 0.6);
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(92, 15, 34, 0.38);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      margin-top: 6px;
+    }
+
+    .surprise-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 36px rgba(92, 15, 34, 0.5);
+    }
+
+    /* ==================== PÁGINA 3 ==================== */
+    .certificate-scene {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-radius: 30px;
+      padding: 38px 26px;
+      text-align: center;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 22px 55px rgba(123, 30, 51, 0.18);
+      position: relative;
+    }
+
+    .quote-badge {
+      display: inline-block;
+      background: rgba(123, 30, 51, 0.08);
+      color: var(--burgundy);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      margin: 6px 0;
+      border: 1px solid rgba(123, 30, 51, 0.15);
+    }
+
+    .gift-box-animation {
+      font-size: 4.2rem;
+      display: inline-block;
+      margin: 14px 0 6px;
+      animation: giftFloat 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 15px rgba(123, 30, 51, 0.25));
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .certificate-explanation {
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #3d222a;
+      margin: 14px auto 26px;
+      max-width: 560px;
+    }
+
+    /* Modal / Vista previa del Certificado */
+    .drive-preview-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 20px;
+      background: #fff4f6;
+      border: 1px dashed var(--burgundy);
+      display: none;
+      animation: fadeInPage 0.5s ease;
+    }
+
+    .drive-preview-box.show {
+      display: block;
+    }
+
+    .drive-preview-box img {
+      max-width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      margin-bottom: 14px;
+    }
+
+    /* Corazones de celebración */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 24px;
+      animation: burstOut 1s ease-out forwards;
+    }
+
+    @keyframes burstOut {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.6); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .necklace-orbits {
+        height: 90px;
+      }
+      .necklace-bead {
+        width: 42px;
+        height: 42px;
+      }
+      .intro-card, .love-letter-card, .certificate-scene {
+        padding: 28px 18px;
+      }
+      .music-bar {
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo de corazones flotantes -->
+  <div id="hearts-bg"></div>
+
+  <!-- Audio de la canción "Solo para ti" de Camila -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="solo-para-ti.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Botón de música flotante (aparece desde la página 2) -->
+  <div id="music-bar" class="music-bar" style="display: none;" onclick="toggleMusic()">
+    <span class="music-disc">💿</span>
+    <span id="music-status">Solo para ti - Camila 🎵</span>
+  </div>
+
+  <!-- ==================== PÁGINA 1: PORTADA ==================== -->
+  <section id="page-1" class="page active">
+    <div class="intro-card">
+      <div class="script-title">Para el amor de mi vida</div>
+      <p class="intro-text">
+        Preparé este pequeño rincón del universo digital solo para ti.<br>
+        Cada foto, cada palabra y cada detalle aquí guarda un pedacito de todo lo que siento por ti y por la hermosa familia que hemos construido.
+      </p>
+
+      <div class="heart-btn-wrapper">
+        <span class="pulse-ring"></span>
+        <span class="pulse-ring delay"></span>
+        <button class="heart-trigger" onclick="enterSurprise(event)" aria-label="Presionar corazón para entrar">
+          ❤️
+        </button>
+      </div>
+      <div class="tap-label">✨ Presiona el corazón para abrir tu sorpresa ✨</div>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 2: MENSAJE + COLLAR DINÁMICO ==================== -->
+  <section id="page-2" class="page">
+    <div class="main-container">
+      
+      <!-- Mensaje de amor principal -->
+      <div class="love-letter-card">
+        <h2 class="letter-title">Gracias por existir en mi vida</h2>
+        <p class="love-message">
+          "Gracias por ser tan especial conmigo y por hacer de nuestra casa un lugar lleno de amor. Ver cómo nos cuidas a mí y a nuestra hija cada día me conmueve y me hace sentir el hombre más afortunado. Eres hermosa por dentro y por fuera, y de verdad eres esa persona con la que soñé mucho antes de encontrarte. No tengo dudas: quiero pasar el resto de mis días a tu lado."
+        </p>
+      </div>
+
+      <!-- Collar Dinámico de Fotos -->
+      <div class="necklace-section">
+        <h3 class="section-subtitle">Nuestro Collar de Recuerdos</h3>
+        <p class="section-hint">Toca cualquier esfera del collar o desliza para revivir nuestros momentos juntos 💖</p>
+
+        <div class="necklace-stage">
+          <!-- Órbita del collar con las 8 fotos -->
+          <div id="necklace-orbits" class="necklace-orbits"></div>
+
+          <!-- Foto destacada -->
+          <div class="featured-frame">
+            <div class="featured-inner">
+              <img id="featured-img" src="foto1.jpg" alt="Nuestro recuerdo" />
+              <div class="featured-caption">
+                <span id="featured-caption-text">Nuestro amor y nuestra familia</span>
+                <span id="photo-counter" class="photo-counter">1 / 8</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controles del carrusel -->
+          <div class="carousel-controls">
+            <button class="ctrl-btn" onclick="prevPhoto()" aria-label="Anterior">❮</button>
+            <div id="dots-row" class="dots-row"></div>
+            <button class="ctrl-btn" onclick="nextPhoto()" aria-label="Siguiente">❯</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón hacia la tercera sorpresa -->
+      <button class="surprise-btn" onclick="goToPage3(event)">
+        🎁 Pulsa aquí para ver otra sorpresa
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 3: CERTIFICADO DE REGALO ==================== -->
+  <section id="page-3" class="page">
+    <div class="certificate-scene">
+      <div class="script-title" style="font-size: 2.4rem;">Una última sorpresa...</div>
+      
+      <div class="quote-badge">"A tu lado hasta el último latido y más allá"</div>
+      
+      <div class="gift-box-animation">🎁</div>
+
+      <p class="certificate-explanation">
+        Porque te mereces todo lo bonito del mundo y porque nunca terminaré de agradecerte por cuidarnos con tanto amor a mí y a nuestra hija...<br><br>
+        <strong>Tengo un certificado de regalo especial preparado para ti.</strong><br>
+        Solo tienes que pulsar el botón de abajo para descubrirlo.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; align-items: center;">
+        <button class="surprise-btn" onclick="openCertificate(event)">
+          💝 Ver mi Certificado de Regalo
+        </button>
+
+        <button class="surprise-btn" style="background: linear-gradient(135deg, #b5838d, #6d6875); font-size: 0.92rem; padding: 12px 24px;" onclick="showPage('page-2')">
+          ⬅️ Volver a nuestros recuerdos
+        </button>
+      </div>
+
+      <!-- Vista previa integrada opcional -->
+      <div id="drive-preview-box" class="drive-preview-box">
+        <p style="font-family:'Playfair Display', serif; color: var(--burgundy); font-weight: 700; margin-bottom: 10px;">
+          ✨ ¡Aquí tienes tu certificado! ✨
+        </p>
+        <img id="drive-preview-img" src="" alt="Certificado de regalo" />
+        <a id="drive-direct-link" class="surprise-btn" href="#" target="_blank" rel="noopener" style="font-size:0.9rem; padding: 12px 24px;">
+          🔗 Abrir en Google Drive
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN PRINCIPAL
+       Pega aquí el enlace de tu imagen alojada en Google Drive:
+       Ejemplo: "https://drive.google.com/file/d/TU_ID_AQUI/view?usp=sharing"
+       ===================================================================== */
+    const CONFIG = {
+      driveCertificadoUrl: "https://drive.google.com/file/d/1Sx-cLHML77M0GMIhbl7Mp6ildVyy1Jk0/view?usp=sharing",
+      
+      // Descripciones románticas para las 8 fotos (en el orden de tus 8 imágenes)
+      fotos: [
+        { src: "foto1.jpg", caption: "Tu y yo, abrazados por el amor" },
+        { src: "foto2.jpg", caption: "La mujer más hermosa que la vida me dio" },
+        { src: "foto3.jpg", caption: "Celebrando momentos llenos de ternura" },
+        { src: "foto4.jpg", caption: "Esperando la llegada del fruto de nuesto amor" },
+        { src: "foto5.jpg", caption: "Con lo mejor que hemos podido hacer en la vida: Nuestra hija" },
+        { src: "foto6.jpg", caption: "Primer año de vida de nuestra Evolet Isabella" },
+        { src: "foto7.jpg", caption: "La sonrisa que ilumina mis días" },
+        { src: "foto8.jpg", caption: "Ella y mamá: mi paisaje favorito" }
+      ]
+    };
+
+    let currentPhotoIndex = 0;
+    let autoPlayInterval = null;
+    let musicStarted = false;
+
+    /* ---------- Generar corazones flotantes ---------- */
+    function createFloatingHearts() {
+      const container = document.getElementById("hearts-bg");
+      const symbols = ["❤️", "💖", "💕", "🌸", "✨"];
+      setInterval(() => {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = Math.random() * 96 + "vw";
+        heart.style.fontSize = (14 + Math.random() * 18) + "px";
+        heart.style.animationDuration = (7 + Math.random() * 6) + "s";
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 13000);
+      }, 650);
+    }
+    createFloatingHearts();
+
+    /* ---------- Explosión de corazones al hacer clic ---------- */
+    function burstHearts(x, y) {
+      const symbols = ["❤️", "💖", "💕", "✨", "💘"];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-heart";
+        el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 60 + Math.random() * 90;
+        el.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    /* ---------- Navegación entre páginas ---------- */
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ---------- Entrar desde la página 1 con el corazón ---------- */
+    function enterSurprise(event) {
+      if (event) burstHearts(event.clientX, event.clientY);
+      
+      // Iniciar música al presionar el corazón (interacción del usuario)
+      const audio = document.getElementById("bg-music");
+      const musicBar = document.getElementById("music-bar");
+      musicBar.style.display = "flex";
+      
+      audio.play().then(() => {
+        musicStarted = true;
+      }).catch(() => {
+        // Si el archivo mp3 local no está o el navegador pide otro toque
+        musicBar.classList.add("paused");
+        document.getElementById("music-status").innerText = "Toca aquí para música 🎵";
+      });
+
+      showPage("page-2");
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      const bar = document.getElementById("music-bar");
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        bar.classList.remove("paused");
+      } else {
+        audio.pause();
+        bar.classList.add("paused");
+      }
+    }
+
+    /* ---------- Collar Dinámico y Carrusel ---------- */
+    function buildNecklaceGallery() {
+      const orbitsContainer = document.getElementById("necklace-orbits");
+      const dotsContainer = document.getElementById("dots-row");
+      const total = CONFIG.fotos.length;
+
+      orbitsContainer.innerHTML = "";
+      dotsContainer.innerHTML = "";
+
+      CONFIG.fotos.forEach((foto, idx) => {
+        // Posición en arco de collar (semicírculo superior)
+        const bead = document.createElement("div");
+        bead.className = "necklace-bead" + (idx === 0 ? " active" : "");
+        bead.title = foto.caption;
+        bead.onclick = () => selectPhoto(idx);
+
+        const img = document.createElement("img");
+        img.src = foto.src;
+        img.alt = foto.caption;
+        img.onerror = () => {
+          // Respaldo visual elegante si aún no se ha renombrado la foto
+          img.src = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+              <rect width="100%" height="100%" fill="#7b1e33"/>
+              <text x="50%" y="50%" fill="#ffd700" font-size="64" text-anchor="middle" dy=".35em">❤️</text>
+            </svg>
+          `);
+        };
+        bead.appendChild(img);
+        orbitsContainer.appendChild(bead);
+
+        // Puntos indicadores
+        const dot = document.createElement("span");
+        dot.className = "dot" + (idx === 0 ? " active" : "");
+        dot.onclick = () => selectPhoto(idx);
+        dotsContainer.appendChild(dot);
+      });
+
+      positionNecklaceBeads();
+      updateFeaturedPhoto(0);
+      startAutoPlay();
+    }
+
+    /* Coloca las miniaturas formando un collar en arco */
+    function positionNecklaceBeads() {
+      const beads = document.querySelectorAll(".necklace-bead");
+      const total = beads.length;
+      if (!total) return;
+
+      const containerWidth = document.getElementById("necklace-orbits").clientWidth || 700;
+      const centerX = containerWidth / 2;
+      const isMobile = window.innerWidth < 600;
+      const radiusX = Math.min(containerWidth * 0.43, isMobile ? 155 : 310);
+      const radiusY = isMobile ? 48 : 68;
+
+      beads.forEach((bead, i) => {
+        // Ángulo desde -90° (izquierda) hasta +90° (derecha) en forma de collar
+        const angleDeg = -90 + (180 / (total - 1)) * i;
+        const rad = (angleDeg * Math.PI) / 180;
+        const x = centerX + Math.sin(rad) * radiusX;
+        const y = radiusY - Math.cos(rad) * (radiusY * 0.55);
+
+        bead.style.left = `${x}px`;
+        bead.style.top = `${y}px`;
+        bead.style.transform = "translate(-50%, -50%)";
+      });
+    }
+
+    window.addEventListener("resize", positionNecklaceBeads);
+
+    function selectPhoto(index) {
+      currentPhotoIndex = (index + CONFIG.fotos.length) % CONFIG.fotos.length;
+      updateFeaturedPhoto(currentPhotoIndex);
+      resetAutoPlay();
+    }
+
+    function updateFeaturedPhoto(index) {
+      const foto = CONFIG.fotos[index];
+      const featuredImg = document.getElementById("featured-img");
+      const captionText = document.getElementById("featured-caption-text");
+      const counter = document.getElementById("photo-counter");
+
+      featuredImg.style.opacity = "0.25";
+      setTimeout(() => {
+        featuredImg.src = foto.src;
+        featuredImg.style.opacity = "1";
+      }, 140);
+
+      captionText.innerText = foto.caption;
+      counter.innerText = `${index + 1} / ${CONFIG.fotos.length}`;
+
+      document.querySelectorAll(".necklace-bead").forEach((b, i) => {
+        b.classList.toggle("active", i === index);
+      });
+      document.querySelectorAll(".dot").forEach((d, i) => {
+        d.classList.toggle("active", i === index);
+      });
+    }
+
+    function nextPhoto() {
+      selectPhoto(currentPhotoIndex + 1);
+    }
+
+    function prevPhoto() {
+      selectPhoto(currentPhotoIndex - 1);
+    }
+
+    function startAutoPlay() {
+      autoPlayInterval = setInterval(() => {
+        if (document.getElementById("page-2").classList.contains("active")) {
+          selectPhoto(currentPhotoIndex + 1);
+        }
+      }, 4200);
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlayInterval);
+      startAutoPlay();
+    }
+
+    /* ---------- Ir a la Página 3 ---------- */
+    function goToPage3(event) {
+      if (event) burstHearts(event.clientX, event.clientY);
+      showPage("page-3");
+    }
+
+    /* ---------- Abrir Certificado de Google Drive ---------- */
+    function openCertificate(event) {
+      if (event) burstHearts(event.clientX, event.clientY);
+
+      const previewBox = document.getElementById("drive-preview-box");
+      const previewImg = document.getElementById("drive-preview-img");
+      const directLink = document.getElementById("drive-direct-link");
+      const url = CONFIG.driveCertificadoUrl;
+
+      // Convertir enlace de vista de Drive a enlace directo de imagen si es posible
+      let embedUrl = url;
+      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        embedUrl = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+      }
+
+      previewImg.src = embedUrl;
+      directLink.href = url;
+      previewBox.classList.add("show");
+      previewBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Inicializar collar al cargar
+    window.addEventListener("DOMContentLoaded", () => {
+      buildNecklaceGallery();
+    });
+  </script>
+</body>
+</html>
